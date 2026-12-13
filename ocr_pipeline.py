@@ -4,7 +4,6 @@ confidence review, and benchmark metrics. CPU-only, local, no API cost."""
 from __future__ import annotations
 
 import argparse
-import json
 import re
 import sys
 import tempfile
@@ -106,37 +105,8 @@ def box_to_words(text: str, x1: float, y1: float, x2: float, y2: float, conf: fl
 
 
 # ============================================================================ #
-# OCR engines
+# OCR engines (called directly inside ocr_source to capture raw boxes)
 # ============================================================================ #
-def run_rapid(arr: np.ndarray) -> list[Word]:
-    from rapidocr_onnxruntime import RapidOCR
-    engine = RapidOCR()
-    result, _ = engine(arr)
-    words: list[Word] = []
-    if result:
-        for box, text, conf in result:
-            xs = [p[0] for p in box]
-            ys = [p[1] for p in box]
-            words.extend(box_to_words(str(text), min(xs), min(ys), max(xs), max(ys), float(conf)))
-    return words
-
-
-def run_paddle(arr: np.ndarray) -> list[Word]:
-    from paddleocr import PaddleOCR
-    engine = PaddleOCR(use_angle_cls=True, lang="en", show_log=False)
-    result = engine.ocr(arr, cls=True)
-    words: list[Word] = []
-    if result and result[0]:
-        for box, (text, conf) in result[0]:
-            xs = [p[0] for p in box]
-            ys = [p[1] for p in box]
-            words.extend(box_to_words(str(text), min(xs), min(ys), max(xs), max(ys), float(conf)))
-    return words
-
-
-ENGINES = {"rapid": run_rapid, "paddle": run_paddle}
-
-
 def merge_words(all_words: list[Word]) -> list[Word]:
     """Deduplicate overlapping words across engine passes; keep highest confidence."""
     merged: list[Word] = []
@@ -174,7 +144,8 @@ def ocr_source(path: str | Path, engine_name: str, dpi: int) -> tuple[list[Word]
             detections = res[0] if (res and res[0]) else []
         next_no = line_start
         for box, text, conf in detections:
-            xs = [p[0] for p in box]; ys = [p[1] for p in box]
+            xs = [p[0] for p in box]
+            ys = [p[1] for p in box]
             all_words.extend(box_to_words(str(text), min(xs), min(ys), max(xs), max(ys), float(conf)))
             next_no += 1
             raw_rows.append({"file": "", "page": page_no, "line_no": next_no,
@@ -600,7 +571,7 @@ def build_document(words: list[Word], page_size: tuple[int, int], filename: str,
 # Excel export (structured)
 # ============================================================================ #
 def export_excel(docs: list[dict], path: str, raw_rows: list[dict], low_conf_threshold: float = LOW_CONF_THRESHOLD) -> None:
-    summary, extracted, fields, blocks, review = [], [], [], [], []
+    summary, extracted = [], []
     table_sheets = []
 
     for d in docs:
@@ -612,22 +583,22 @@ def export_excel(docs: list[dict], path: str, raw_rows: list[dict], low_conf_thr
         })
     for r in raw_rows:
         extracted.append({"file": r["file"], "page": r["page"], "line_no": r["line_no"],
-                          "text": r["text"], "confidence": r["confidence"], "y": r.get("y", 0)})
-        if r["confidence"] < low_conf_threshold:
-            review.append({"file": r["file"], "page": r["page"], "line_no": r["line_no"],
-                           "text": r["text"], "confidence": r["confidence"], "y": r.get("y", 0)})
+                          "text": r["text"], "confidence": r["confidence"], "type": "line", "y": r.get("y", 0)})
     for d in docs:
         for f in d["fields"]:
-            fields.append({"file": d["file"], "section": f["section"], "label": f["label"],
-                           "value": f["value"], "confidence": f["conf"]})
+            extracted.append({"file": d["file"], "page": 1, "line_no": "", "text": f"{f['label']}: {f['value']}",
+                              "confidence": f["conf"], "type": "field", "y": 0})
         for b in d["blocks"]:
             for i, line in enumerate(b["lines"], start=1):
-                blocks.append({"file": d["file"], "section": b["section"], "line_no": i, "text": line})
+                extracted.append({"file": d["file"], "page": 1, "line_no": i, "text": line,
+                                  "confidence": "", "type": "block", "y": 0})
         table_no = 0
         for t in d["tables"]:
             table_no += 1
-            name = f"Table{table_no}"[:31]
-            table_sheets.append((name, d["file"], t["section"], t["headers"], t["rows"], t["conf"]))
+            for ri, row in enumerate(t["rows"], start=1):
+                row_text = " | ".join(row)
+                extracted.append({"file": d["file"], "page": 1, "line_no": ri, "text": row_text,
+                                  "confidence": t["conf"], "type": "table", "y": 0})
 
     with pd.ExcelWriter(path, engine="openpyxl") as writer:
         def write(df: pd.DataFrame, sheet: str, cols=None):
@@ -643,25 +614,15 @@ def export_excel(docs: list[dict], path: str, raw_rows: list[dict], low_conf_thr
 
         write(pd.DataFrame(summary, columns=["file", "page_w", "page_h", "fields", "tables", "blocks",
                                              "lines", "avg_confidence"]), "Summary")
-        write(pd.DataFrame(extracted, columns=["file", "page", "line_no", "text", "confidence", "y"]), "Extracted")
-        if fields:
-            write(pd.DataFrame(fields, columns=["file", "section", "label", "value", "confidence"]), "Fields")
-        if blocks:
-            write(pd.DataFrame(blocks, columns=["file", "section", "line_no", "text"]), "Blocks")
-        if review:
-            write(pd.DataFrame(review, columns=["file", "page", "line_no", "text", "confidence", "y"]), "Review")
-        for name, fsec, tsec, headers, rows, conf in table_sheets:
-            header = ["file", "section", "row_no"] + headers
-            data = [[fsec, tsec, i + 1] + list(r) for i, r in enumerate(rows)]
-            write(pd.DataFrame(data, columns=header), name)
+        write(pd.DataFrame(extracted, columns=["file", "page", "line_no", "text", "confidence", "type", "y"]), "Extracted")
 
-    print(f"\nSaved {len(docs)} file(s) -> {path}")
+    print(f"\nSaved {len(docs)} file(s) -> {path} (2 sheets: Summary, Extracted)")
 
 
 # ============================================================================ #
 # Benchmark
 # ============================================================================ #
-def benchmark(func, *args, runs: int = 3) -> dict:
+def benchmark(func, *args, runs: int = 3) -> tuple[dict, object]:
     times = []
     mem_before = psutil.Process().memory_info().rss / 1024 / 1024
     result = None

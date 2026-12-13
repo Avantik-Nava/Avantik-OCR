@@ -49,10 +49,10 @@ python ocr_pipeline.py Data -o out.xlsx --low-conf 0.5
 
 | Sheet | Contents |
 |-------|----------|
-| **Summary** | One row per file: pages, lines, characters, avg confidence, field/table/block counts |
+| **Summary** | One row per input file: pages, lines, characters, avg confidence, field/table/block counts |
 | **Extracted** | Every detected text line: file, page, line_no, text, confidence, y-position |
 | **Fields** | Key-value pairs (Invoice no, Date, Tax Id, IBAN, etc.) with section and confidence |
-| **Blocks** | Free-text blocks that don't fit fields or tables |
+| **Blocks** | Free-text blocks grouped by section |
 | **Review** | Lines with confidence below threshold (default 0.6) — for manual checking |
 | **Table1…TableN** | Each detected table as a proper row/column grid with detected headers |
 
@@ -85,10 +85,10 @@ Processed 4 invoice/pick-list images (Data/):
 
 | File | Lines | Fields | Tables | Avg Confidence |
 |------|-------|--------|--------|----------------|
-| image (1).jpg | 65 | 8 | 2 | 0.82 |
-| image (2).jpg | 106 | 8 | 2 | 0.84 |
-| image.jpg | 86 | 8 | 2 | 0.84 |
-| image.png | 165 | 4 | 5 | 0.79 |
+| image (1).jpg | 65 | 8 | 2 | ~0.82 |
+| image (2).jpg | 106 | 8 | 2 | ~0.84 |
+| image.jpg | 86 | 8 | 2 | ~0.84 |
+| image.png | 165 | 4 | 5 | ~0.79 |
 | **Total** | **422** | **28** | **11** | — |
 
 ## Repository
