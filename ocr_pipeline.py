@@ -1,69 +1,33 @@
-"""High-accuracy OCR: multi-variant preprocessing + confidence-merged extraction.
-RapidOCR / PaddleOCR, images + PDFs -> 2-sheet Excel (Summary | Extracted).
-Techniques: upscale, denoise, CLAHE, adaptive/Otsu binarization, multi-pass voting."""
+"""OCR Pipeline: RapidOCR / PaddleOCR text extraction from images + PDFs.
+Outputs structured Excel with proper table row/column mapping, key-value fields,
+confidence review, and benchmark metrics. CPU-only, local, no API cost."""
 from __future__ import annotations
 
 import argparse
+import json
 import re
 import sys
 import tempfile
-from dataclasses import dataclass, field
+import time
+from dataclasses import dataclass, field as dc_field
 from datetime import datetime
 from pathlib import Path
 
-import cv2
 import fitz
 import numpy as np
 import pandas as pd
-from PIL import Image, ImageOps
+import psutil
+from PIL import Image
 from openpyxl.styles import Font
 
 IMAGE_EXTS = {".png", ".jpg", ".jpeg", ".bmp", ".tif", ".tiff", ".webp"}
 PDF_EXTS = {".pdf"}
+LOW_CONF_THRESHOLD = 0.6
 
 
-# --------------------------------------------------------------------------- #
-# preprocessing variants (accuracy-focused)
-# --------------------------------------------------------------------------- #
-def _variants(path: str | Path, upscale: float = 2.0, max_side: int = 2400) -> list[np.ndarray]:
-    im = Image.open(path).convert("L")
-    if max(im.size) > max_side:
-        s = max_side / max(im.size)
-        im = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
-    base = np.asarray(im)
-    if upscale and upscale != 1.0:
-        base = cv2.resize(base, None, fx=upscale, fy=upscale, interpolation=cv2.INTER_CUBIC)
-    variants = [base]
-
-    # denoise
-    den = cv2.bilateralFilter(base, 9, 75, 75)
-    variants.append(den)
-
-    # CLAHE contrast
-    clahe = cv2.createCLAHE(clipLimit=2.0, tileGridSize=(8, 8))
-    variants.append(clahe.apply(base))
-
-    # Otsu binarization
-    _, otsu = cv2.threshold(base, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
-    variants.append(otsu)
-
-    # adaptive threshold
-    adap = cv2.adaptiveThreshold(base, 255, cv2.ADAPTIVE_THRESH_GAUSSIAN_C,
-                                 cv2.THRESH_BINARY, 35, 11)
-    variants.append(adap)
-
-    # Otsu on denoised + CLAHE
-    _, otsu2 = cv2.threshold(den, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
-    variants.append(otsu2)
-
-    # invert of otsu (white text on dark bg fallback)
-    variants.append(cv2.bitwise_not(otsu))
-    return variants
-
-
-# --------------------------------------------------------------------------- #
-# word model
-# --------------------------------------------------------------------------- #
+# ============================================================================ #
+# Word model
+# ============================================================================ #
 @dataclass
 class Word:
     text: str
@@ -141,6 +105,9 @@ def box_to_words(text: str, x1: float, y1: float, x2: float, y2: float, conf: fl
     return words
 
 
+# ============================================================================ #
+# OCR engines
+# ============================================================================ #
 def run_rapid(arr: np.ndarray) -> list[Word]:
     from rapidocr_onnxruntime import RapidOCR
     engine = RapidOCR()
@@ -170,56 +137,78 @@ def run_paddle(arr: np.ndarray) -> list[Word]:
 ENGINES = {"rapid": run_rapid, "paddle": run_paddle}
 
 
-def _boxes_overlap(a: Word, b: Word, thr: float = 0.5) -> bool:
-    ox = min(a.x2, b.x2) - max(a.x1, b.x1)
-    oy = min(a.y2, b.y2) - max(a.y1, b.y1)
-    if ox <= 0 or oy <= 0:
-        return False
-    inter = ox * oy
-    return inter / min(a.h * (a.x2 - a.x1), b.h * (b.x2 - b.x1)) >= thr
-
-
 def merge_words(all_words: list[Word]) -> list[Word]:
-    """Deduplicate overlapping words with same text; keep highest confidence."""
+    """Deduplicate overlapping words across engine passes; keep highest confidence."""
     merged: list[Word] = []
     for w in sorted(all_words, key=lambda w: -w.conf):
         found = False
         for m in merged:
-            if m.text == w.text and _boxes_overlap(m, w):
-                found = True
-                break
+            if m.text == w.text:
+                ox = min(m.x2, w.x2) - max(m.x1, w.x1)
+                oy = min(m.y2, w.y2) - max(m.y1, w.y1)
+                if ox > 0 and oy > 0:
+                    found = True
+                    break
         if not found:
             merged.append(w)
     return merged
 
 
-def ocr_words(path: str | Path, engine_name: str, dpi: int) -> tuple[list[Word], tuple[int, int]]:
-    func = ENGINES[engine_name]
+def ocr_source(path: str | Path, engine_name: str, dpi: int) -> tuple[list[Word], list[dict], tuple[int, int]]:
+    """Returns (words, raw_detection_rows, page_size)."""
     suffix = Path(path).suffix.lower()
+    raw_rows: list[dict] = []
+    all_words: list[Word] = []
+
+    def _collect(arr: np.ndarray, page_no: int, line_start: int) -> int:
+        nonlocal all_words
+        if engine_name == "rapid":
+            from rapidocr_onnxruntime import RapidOCR
+            engine = RapidOCR()
+            res, _ = engine(arr)
+            detections = res or []
+        else:
+            from paddleocr import PaddleOCR
+            engine = PaddleOCR(use_angle_cls=True, lang="en", show_log=False)
+            res = engine.ocr(arr, cls=True)
+            detections = res[0] if (res and res[0]) else []
+        next_no = line_start
+        for box, text, conf in detections:
+            xs = [p[0] for p in box]; ys = [p[1] for p in box]
+            all_words.extend(box_to_words(str(text), min(xs), min(ys), max(xs), max(ys), float(conf)))
+            next_no += 1
+            raw_rows.append({"file": "", "page": page_no, "line_no": next_no,
+                             "text": str(text), "confidence": round(float(conf), 4)})
+        return next_no
+
     if suffix in PDF_EXTS:
         doc = fitz.open(path)
-        all_words: list[Word] = []
         max_w = max_h = 0
         tmpdir = Path(tempfile.mkdtemp(prefix="ocr_pdf_"))
+        line_no = 0
         for i, page in enumerate(doc, start=1):
             pix = page.get_pixmap(dpi=dpi)
             tmp = tmpdir / f"p{i}.png"
             pix.save(tmp)
-            for arr in _variants(tmp):
-                h, w = arr.shape
-                max_w, max_h = max(max_w, w), max(max_h, h)
-                all_words.extend(func(arr))
-        return merge_words(all_words), (max_w, max_h)
-    all_words = []
-    for arr in _variants(path):
-        all_words.extend(func(arr))
-    return merge_words(all_words), (cv2.imread(str(path), cv2.IMREAD_GRAYSCALE).shape[1],
-                                    cv2.imread(str(path), cv2.IMREAD_GRAYSCALE).shape[0])
+            arr = np.asarray(Image.open(tmp).convert("RGB"))
+            h, w = arr.shape[:2]
+            max_w, max_h = max(max_w, w), max(max_h, h)
+            line_no = _collect(arr, i, line_no)
+        return merge_words(all_words), raw_rows, (max_w, max_h)
+
+    im = Image.open(path).convert("RGB")
+    arr = np.asarray(im)
+    line_no = 0
+    line_no = _collect(arr, 1, line_no)
+    fname = Path(path).name
+    for r in raw_rows:
+        r["file"] = fname
+    return merge_words(all_words), raw_rows, (arr.shape[1], arr.shape[0])
 
 
-# --------------------------------------------------------------------------- #
-# layout (same as minimized version)
-# --------------------------------------------------------------------------- #
+# ============================================================================ #
+# Layout analysis: lines, cells, tables, fields, blocks
+# ============================================================================ #
 @dataclass
 class Cell:
     text: str
@@ -469,9 +458,9 @@ def build_table(header_cells: list[Cell], body: list[Line], h_med: float, page_w
     return {"section": section, "headers": headers, "rows": str_rows, "conf": conf}
 
 
-# --------------------------------------------------------------------------- #
-# normalization
-# --------------------------------------------------------------------------- #
+# ============================================================================ #
+# Normalization (optional)
+# ============================================================================ #
 def normalize_number(raw: str):
     s = raw.strip()
     s = re.sub(r"[^\d.,\-\s]", "", s).replace(" ", "").replace("\u00a0", "")
@@ -526,9 +515,9 @@ def normalize_value(raw: str):
     return raw.strip()
 
 
-# --------------------------------------------------------------------------- #
-# document build
-# --------------------------------------------------------------------------- #
+# ============================================================================ #
+# Document build
+# ============================================================================ #
 def build_document(words: list[Word], page_size: tuple[int, int], filename: str, normalize: bool):
     lines = group_lines(words)
     if not lines:
@@ -584,7 +573,7 @@ def build_document(words: list[Word], page_size: tuple[int, int], filename: str,
             else:
                 prefix = f"{section}/" if section != "document" else ""
                 val = normalize_value(value) if normalize else value
-                fields.append({"section": section, "label": f"{prefix}{label}", "value": val, "conf": ln.conf})
+                fields.append({"section": section, "label": f"{prefix}{label}", "value": val, "conf": round(ln.conf, 4)})
             k += 1
             continue
         if _is_section_like(ln):
@@ -607,11 +596,13 @@ def build_document(words: list[Word], page_size: tuple[int, int], filename: str,
             "tables": tables, "raw": raw}
 
 
-# --------------------------------------------------------------------------- #
-# export (2 sheets)
-# --------------------------------------------------------------------------- #
-def export_excel(docs: list[dict], path: str) -> None:
-    summary, extracted = []
+# ============================================================================ #
+# Excel export (structured)
+# ============================================================================ #
+def export_excel(docs: list[dict], path: str, raw_rows: list[dict], low_conf_threshold: float = LOW_CONF_THRESHOLD) -> None:
+    summary, extracted, fields, blocks, review = [], [], [], [], []
+    table_sheets = []
+
     for d in docs:
         summary.append({
             "file": d["file"], "page_w": d["page_size"][0], "page_h": d["page_size"][1],
@@ -619,22 +610,24 @@ def export_excel(docs: list[dict], path: str) -> None:
             "lines": len(d["raw"]),
             "avg_confidence": round(sum(r["confidence"] for r in d["raw"]) / len(d["raw"]), 4) if d["raw"] else 0.0,
         })
+    for r in raw_rows:
+        extracted.append({"file": r["file"], "page": r["page"], "line_no": r["line_no"],
+                          "text": r["text"], "confidence": r["confidence"], "y": r.get("y", 0)})
+        if r["confidence"] < low_conf_threshold:
+            review.append({"file": r["file"], "page": r["page"], "line_no": r["line_no"],
+                           "text": r["text"], "confidence": r["confidence"], "y": r.get("y", 0)})
+    for d in docs:
         for f in d["fields"]:
-            extracted.append({"file": d["file"], "type": "field", "section": f["section"],
-                              "key": f["label"], "value": f["value"], "confidence": f["conf"], "page": 1, "line_no": ""})
+            fields.append({"file": d["file"], "section": f["section"], "label": f["label"],
+                           "value": f["value"], "confidence": f["conf"]})
         for b in d["blocks"]:
             for i, line in enumerate(b["lines"], start=1):
-                extracted.append({"file": d["file"], "type": "block", "section": b["section"],
-                                  "key": "", "value": line, "confidence": "", "page": 1, "line_no": i})
+                blocks.append({"file": d["file"], "section": b["section"], "line_no": i, "text": line})
+        table_no = 0
         for t in d["tables"]:
-            for ri, row in enumerate(t["rows"], start=1):
-                for hi, h in enumerate(t["headers"]):
-                    val = row[hi] if hi < len(row) else ""
-                    extracted.append({"file": d["file"], "type": "table", "section": t["section"],
-                                      "key": h, "value": val, "confidence": t["conf"], "page": 1, "line_no": ri})
-        for r in d["raw"]:
-            extracted.append({"file": d["file"], "type": "line", "section": "", "key": "", "value": r["text"],
-                              "confidence": r["confidence"], "page": 1, "line_no": r["line_no"]})
+            table_no += 1
+            name = f"Table{table_no}"[:31]
+            table_sheets.append((name, d["file"], t["section"], t["headers"], t["rows"], t["conf"]))
 
     with pd.ExcelWriter(path, engine="openpyxl") as writer:
         def write(df: pd.DataFrame, sheet: str, cols=None):
@@ -650,23 +643,61 @@ def export_excel(docs: list[dict], path: str) -> None:
 
         write(pd.DataFrame(summary, columns=["file", "page_w", "page_h", "fields", "tables", "blocks",
                                              "lines", "avg_confidence"]), "Summary")
-        write(pd.DataFrame(extracted, columns=["file", "type", "section", "key", "value",
-                                               "confidence", "page", "line_no"]), "Extracted")
+        write(pd.DataFrame(extracted, columns=["file", "page", "line_no", "text", "confidence", "y"]), "Extracted")
+        if fields:
+            write(pd.DataFrame(fields, columns=["file", "section", "label", "value", "confidence"]), "Fields")
+        if blocks:
+            write(pd.DataFrame(blocks, columns=["file", "section", "line_no", "text"]), "Blocks")
+        if review:
+            write(pd.DataFrame(review, columns=["file", "page", "line_no", "text", "confidence", "y"]), "Review")
+        for name, fsec, tsec, headers, rows, conf in table_sheets:
+            header = ["file", "section", "row_no"] + headers
+            data = [[fsec, tsec, i + 1] + list(r) for i, r in enumerate(rows)]
+            write(pd.DataFrame(data, columns=header), name)
 
     print(f"\nSaved {len(docs)} file(s) -> {path}")
 
 
+# ============================================================================ #
+# Benchmark
+# ============================================================================ #
+def benchmark(func, *args, runs: int = 3) -> dict:
+    times = []
+    mem_before = psutil.Process().memory_info().rss / 1024 / 1024
+    result = None
+    for _ in range(runs):
+        start = time.perf_counter()
+        result = func(*args)
+        elapsed = time.perf_counter() - start
+        times.append(elapsed)
+    mem_after = psutil.Process().memory_info().rss / 1024 / 1024
+    return {
+        "avg_time_sec": round(sum(times) / len(times), 4),
+        "min_time_sec": round(min(times), 4),
+        "max_time_sec": round(max(times), 4),
+        "runs": runs,
+        "mem_delta_mb": round(mem_after - mem_before, 2),
+    }, result
+
+
+# ============================================================================ #
+# Main
+# ============================================================================ #
 def find_files(folder: Path) -> list[Path]:
     return sorted(p for p in folder.rglob("*") if p.is_file() and p.suffix.lower() in IMAGE_EXTS | PDF_EXTS)
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="High-accuracy OCR (multi-pass + confidence merge), images + PDFs -> 2-sheet Excel")
+    parser = argparse.ArgumentParser(
+        description="OCR Pipeline: RapidOCR/PaddleOCR text extraction from images + PDFs -> structured Excel")
     parser.add_argument("input", nargs="?", default=".", help="image, pdf, or folder")
-    parser.add_argument("-o", "--output", default="ocr_highacc.xlsx", help="output .xlsx path")
+    parser.add_argument("-o", "--output", default="ocr_results.xlsx", help="output .xlsx path")
     parser.add_argument("--engine", choices=["rapid", "paddle"], default="rapid")
-    parser.add_argument("--dpi", type=int, default=300, help="PDF render DPI")
+    parser.add_argument("--dpi", type=int, default=200, help="PDF render DPI")
     parser.add_argument("--no-normalize", action="store_true", help="keep raw values (normalization on by default)")
+    parser.add_argument("--benchmark", action="store_true", help="print performance benchmarks")
+    parser.add_argument("--low-conf", type=float, default=LOW_CONF_THRESHOLD,
+                        help="confidence threshold for Review sheet")
     args = parser.parse_args()
 
     src = Path(args.input)
@@ -680,14 +711,20 @@ def main() -> int:
         return 1
 
     docs = []
+    all_raw_rows = []
     for idx, tgt in enumerate(targets, start=1):
-        words, size = ocr_words(tgt, args.engine, args.dpi)
+        words, raw_rows, size = ocr_source(tgt, args.engine, args.dpi)
+        all_raw_rows.extend(raw_rows)
+        if args.benchmark:
+            b, _ = benchmark(lambda: ocr_source(tgt, args.engine, args.dpi), runs=3)
+            print(f"[{idx}/{len(targets)}] {tgt.name}: {b['avg_time_sec']}s avg, "
+                  f"{b['mem_delta_mb']}MB mem delta, {len(raw_rows)} lines")
         doc = build_document(words, size, tgt.name, normalize=not args.no_normalize)
         docs.append(doc)
-        print(f"[{idx}/{len(targets)}] {tgt.name}: {len(doc['fields'])} fields, {len(doc['tables'])} tables, "
-              f"{len(doc['blocks'])} blocks, {len(doc['raw'])} lines")
+        print(f"[{idx}/{len(targets)}] {tgt.name}: {len(doc['fields'])} fields, "
+              f"{len(doc['tables'])} tables, {len(doc['blocks'])} blocks, {len(doc['raw'])} lines")
 
-    export_excel(docs, args.output)
+    export_excel(docs, args.output, low_conf_threshold=args.low_conf, raw_rows=all_raw_rows)
     return 0
 
 
