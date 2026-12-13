@@ -1,0 +1,5 @@
+rapidocr_onnxruntime
+numpy
+pillow
+pandas
+openpyxl

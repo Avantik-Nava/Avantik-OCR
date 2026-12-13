@@ -1,0 +1,8 @@
+# Office lock/temp files
+~$*
+
+# Python
+__pycache__/
+*.pyc
+
+# Local outputs (regenerable) - keep if you want them tracked, remove these lines

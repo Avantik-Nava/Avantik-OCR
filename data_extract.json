@@ -1,0 +1,1320 @@
+[
+  {
+    "file": "image (1).jpg",
+    "page_size": [
+      1414,
+      2000
+    ],
+    "fields": [
+      {
+        "section": "document",
+        "label": "Invoice no",
+        "value": "58805260.00",
+        "conf": 0.8529921883628482
+      },
+      {
+        "section": "document",
+        "label": "Date of issue",
+        "value": "2019-07-03",
+        "conf": 0.8796652168938608
+      },
+      {
+        "section": "document",
+        "label": "Seller",
+        "value": "Client:",
+        "conf": 0.852084469050169
+      },
+      {
+        "section": "document",
+        "label": "Murray-Parsons",
+        "value": "James, Johnson and Martin",
+        "conf": 0.8913917698157139
+      },
+      {
+        "section": "document",
+        "label": "98850 Fisher Pines Apt. 122",
+        "value": "57002James Glens",
+        "conf": 0.8641761143793578
+      },
+      {
+        "section": "document",
+        "label": "New Jeffreyland, WI 22568",
+        "value": "Elizabethfort,NV 49326",
+        "conf": 0.8642589015306836
+      },
+      {
+        "section": "document",
+        "label": "Tax Id",
+        "value": "Tax ld: 967-90-8360",
+        "conf": 0.8651126265525818
+      },
+      {
+        "section": "document",
+        "label": "IBAN",
+        "value": "GB85ETVV11072777524235",
+        "conf": 0.8475245514086315
+      }
+    ],
+    "blocks": [],
+    "tables": [
+      {
+        "section": "ITEMS",
+        "headers": [
+          "No.",
+          "Description",
+          "Qty",
+          "UM",
+          "Net price",
+          "Net worth",
+          "VAT [%]",
+          "Gross worth"
+        ],
+        "rows": [
+          [
+            "1.",
+            "10-Core Gaming Computer DesktopPCTower3TBQuad 16GBDDR4AMD Graphics WIFI PC",
+            "1,00",
+            "each",
+            "618,49",
+            "618,49",
+            "10%",
+            "680,34"
+          ],
+          [
+            "2.",
+            "Ryzen Gaming Computer",
+            "5,00",
+            "each",
+            "752,00",
+            "3 760,00",
+            "10%",
+            "4 136,00"
+          ],
+          [
+            "",
+            "Custom Gaming Desktop PC Computer-Corei54690,RX",
+            "3,00",
+            "each",
+            "359,99",
+            "1079,97",
+            "10%",
+            "1 187,97"
+          ]
+        ],
+        "conf": 0.8059
+      },
+      {
+        "section": "SUMMARY",
+        "headers": [
+          "VAT [%]",
+          "Net worth",
+          "VAT",
+          "Gross worth"
+        ],
+        "rows": [
+          [
+            "10%",
+            "5458,46",
+            "545,85",
+            "6 004,31"
+          ],
+          [
+            "Total",
+            "$5458,46",
+            "$ 545,85",
+            "$6 004,31"
+          ]
+        ],
+        "conf": 0.7936
+      }
+    ],
+    "lines": [
+      {
+        "line_no": 1,
+        "text": "Invoice no: 58805260",
+        "y": 75.5,
+        "confidence": 0.853
+      },
+      {
+        "line_no": 2,
+        "text": "Date of issue:  03/07/2019",
+        "y": 134.5,
+        "confidence": 0.8797
+      },
+      {
+        "line_no": 3,
+        "text": "Seller:  Client:",
+        "y": 393.5,
+        "confidence": 0.8521
+      },
+      {
+        "line_no": 4,
+        "text": "Murray-Parsons  James, Johnson and Martin",
+        "y": 446.0,
+        "confidence": 0.8914
+      },
+      {
+        "line_no": 5,
+        "text": "98850 Fisher Pines Apt. 122  57002James Glens",
+        "y": 477.5,
+        "confidence": 0.8642
+      },
+      {
+        "line_no": 6,
+        "text": "New Jeffreyland, WI 22568  Elizabethfort,NV 49326",
+        "y": 508.0,
+        "confidence": 0.8643
+      },
+      {
+        "line_no": 7,
+        "text": "Tax Id: 932-94-1632  Tax ld: 967-90-8360",
+        "y": 567.5,
+        "confidence": 0.8651
+      },
+      {
+        "line_no": 8,
+        "text": "IBAN:GB85ETVV11072777524235",
+        "y": 597.5,
+        "confidence": 0.8475
+      },
+      {
+        "line_no": 9,
+        "text": "ITEMS",
+        "y": 663.5,
+        "confidence": 0.7738
+      },
+      {
+        "line_no": 10,
+        "text": "No.  Description  Qty  UM  Net price  Net worth  VAT [%]  Gross",
+        "y": 734.0,
+        "confidence": 0.7939
+      },
+      {
+        "line_no": 11,
+        "text": "worth",
+        "y": 758.0,
+        "confidence": 0.786
+      },
+      {
+        "line_no": 12,
+        "text": "1.  10-Core Gaming Computer  1,00  each  618,49  618,49  10%  680,34",
+        "y": 808.5,
+        "confidence": 0.7609
+      },
+      {
+        "line_no": 13,
+        "text": "DesktopPCTower3TBQuad",
+        "y": 833.0,
+        "confidence": 0.8842
+      },
+      {
+        "line_no": 14,
+        "text": "16GBDDR4AMD Graphics WIFI",
+        "y": 855.0,
+        "confidence": 0.899
+      },
+      {
+        "line_no": 15,
+        "text": "PC",
+        "y": 879.0,
+        "confidence": 0.6635
+      },
+      {
+        "line_no": 16,
+        "text": "2.  Ryzen Gaming Computer  5,00  each  752,00  3 760,00  10%  4 136,00",
+        "y": 930.0,
+        "confidence": 0.7524
+      },
+      {
+        "line_no": 17,
+        "text": "Custom Gaming Desktop PC  3,00  each  359,99  1079,97  10%  1 187,97",
+        "y": 980.0,
+        "confidence": 0.7986
+      },
+      {
+        "line_no": 18,
+        "text": "Computer-Corei54690,RX",
+        "y": 1005.0,
+        "confidence": 0.9149
+      },
+      {
+        "line_no": 19,
+        "text": "470,8GBRAM",
+        "y": 1028.0,
+        "confidence": 0.8477
+      },
+      {
+        "line_no": 20,
+        "text": "SUMMARY",
+        "y": 1110.0,
+        "confidence": 0.798
+      },
+      {
+        "line_no": 21,
+        "text": "VAT [%]  Net worth  VAT  Gross worth",
+        "y": 1180.0,
+        "confidence": 0.7989
+      },
+      {
+        "line_no": 22,
+        "text": "10%  5458,46  545,85  6 004,31",
+        "y": 1230.5,
+        "confidence": 0.7548
+      },
+      {
+        "line_no": 23,
+        "text": "Total  $5458,46  $ 545,85  $6 004,31",
+        "y": 1280.5,
+        "confidence": 0.8271
+      }
+    ]
+  },
+  {
+    "file": "image (2).jpg",
+    "page_size": [
+      1414,
+      2000
+    ],
+    "fields": [
+      {
+        "section": "document",
+        "label": "Invoice no",
+        "value": "58097062.00",
+        "conf": 0.8663406513986134
+      },
+      {
+        "section": "document",
+        "label": "Date of issue",
+        "value": "2013-05-04",
+        "conf": 0.8273637065381715
+      },
+      {
+        "section": "document",
+        "label": "Seller",
+        "value": "Client:",
+        "conf": 0.8247716650366783
+      },
+      {
+        "section": "document",
+        "label": "Wright-Alvarez",
+        "value": "Harper-Flynn",
+        "conf": 0.9008515018683214
+      },
+      {
+        "section": "document",
+        "label": "8309BernardVillageApt.284",
+        "value": "753 Acevedo Crossroad Suite 727",
+        "conf": 0.9011523353938873
+      },
+      {
+        "section": "document",
+        "label": "Robinsonshire, VT 35375",
+        "value": "West Marcus,NY 87119",
+        "conf": 0.8661577398223537
+      },
+      {
+        "section": "document",
+        "label": "Tax Id",
+        "value": "Tax Id: 964-84-7884",
+        "conf": 0.8515579462051391
+      },
+      {
+        "section": "document",
+        "label": "IBAN",
+        "value": "GB79CMCC33561352409593",
+        "conf": 0.8801709967000144
+      }
+    ],
+    "blocks": [],
+    "tables": [
+      {
+        "section": "ITEMS",
+        "headers": [
+          "No.",
+          "Description",
+          "Qty",
+          "UM",
+          "Net price",
+          "Net worth",
+          "VAT [%]",
+          "Gross worth"
+        ],
+        "rows": [
+          [
+            "1.",
+            "YILONG 4'x6' Yellow Handmade CarpetDining Room Hand Knotted Silk Rugs 083B",
+            "1,00",
+            "each",
+            "3 600,00",
+            "3 600,00",
+            "10%",
+            "3 960,00"
+          ],
+          [
+            "2.",
+            "CartoonRabbitPrintedRound Carpet Area Rug Children Play Tent Floor Mat Rug",
+            "3,00",
+            "each",
+            "177,08",
+            "531,24",
+            "10%",
+            "584,36"
+          ],
+          [
+            "3.",
+            "BeigeColorHandKnotted2'x4' AfghanKilimRugCarpet Traditional Ghazni Floral",
+            "4,00",
+            "each",
+            "170,00",
+            "680,00",
+            "10%",
+            "748,00"
+          ],
+          [
+            "4.",
+            "Chef Pattern Kitchen Floor Rugs CarpetBlanketAreaMatsHome Supply40x60cm",
+            "2,00",
+            "each",
+            "15,96",
+            "31,92",
+            "10%",
+            "35,11"
+          ],
+          [
+            "5.",
+            "YILONG6'x9'HandmadeSilk AreaRugChinese ArtDeco ClassicIndoorCarpet",
+            "2,00",
+            "each",
+            "12 000,00",
+            "24 000,00",
+            "10%",
+            "26 400,00"
+          ],
+          [
+            "6.",
+            "HomeChristmasSantaClaus Anti-slipRoom FloorMatDecor Carpet Rug Xmas Decor",
+            "2,00",
+            "each",
+            "13,09",
+            "26,18",
+            "10%",
+            "28,80"
+          ],
+          [
+            "7.",
+            "New Design Rectangular Hand WovenChindi Rag RugFloor Handmade Carpet Aztec Mat",
+            "2,00",
+            "each",
+            "29,99",
+            "59,98",
+            "10%",
+            "65,98"
+          ]
+        ],
+        "conf": 0.8412
+      },
+      {
+        "section": "SUMMARY",
+        "headers": [
+          "VAT [%]",
+          "Net worth",
+          "VAT",
+          "Gross worth"
+        ],
+        "rows": [
+          [
+            "10%",
+            "28 929,32",
+            "2 892,93",
+            "31 822,25"
+          ],
+          [
+            "Total",
+            "$ 28 929,32",
+            "$ 2 892,93",
+            "$ 31 822,25"
+          ]
+        ],
+        "conf": 0.8177
+      }
+    ],
+    "lines": [
+      {
+        "line_no": 1,
+        "text": "Invoice no: 58097062",
+        "y": 77.0,
+        "confidence": 0.8663
+      },
+      {
+        "line_no": 2,
+        "text": "Date of issue:  04/05/2013",
+        "y": 133.0,
+        "confidence": 0.8274
+      },
+      {
+        "line_no": 3,
+        "text": "Seller:  Client:",
+        "y": 392.5,
+        "confidence": 0.8248
+      },
+      {
+        "line_no": 4,
+        "text": "Wright-Alvarez  Harper-Flynn",
+        "y": 447.0,
+        "confidence": 0.9009
+      },
+      {
+        "line_no": 5,
+        "text": "8309BernardVillageApt.284  753 Acevedo Crossroad Suite 727",
+        "y": 477.5,
+        "confidence": 0.9012
+      },
+      {
+        "line_no": 6,
+        "text": "Robinsonshire, VT 35375  West Marcus,NY 87119",
+        "y": 507.5,
+        "confidence": 0.8662
+      },
+      {
+        "line_no": 7,
+        "text": "Tax Id: 922-84-4511  Tax Id: 964-84-7884",
+        "y": 567.5,
+        "confidence": 0.8516
+      },
+      {
+        "line_no": 8,
+        "text": "IBAN:GB79CMCC33561352409593",
+        "y": 598.5,
+        "confidence": 0.8802
+      },
+      {
+        "line_no": 9,
+        "text": "ITEMS",
+        "y": 663.5,
+        "confidence": 0.7526
+      },
+      {
+        "line_no": 10,
+        "text": "No.  Description  Qty  UM  Net price  Net worth  VAT [%]  Gross",
+        "y": 734.5,
+        "confidence": 0.7629
+      },
+      {
+        "line_no": 11,
+        "text": "worth",
+        "y": 758.0,
+        "confidence": 0.786
+      },
+      {
+        "line_no": 12,
+        "text": "1.  YILONG 4'x6' Yellow Handmade  1,00  each  3 600,00  3 600,00  10%  3 960,00",
+        "y": 808.5,
+        "confidence": 0.7791
+      },
+      {
+        "line_no": 13,
+        "text": "CarpetDining Room Hand",
+        "y": 833.0,
+        "confidence": 0.911
+      },
+      {
+        "line_no": 14,
+        "text": "Knotted Silk Rugs 083B",
+        "y": 856.5,
+        "confidence": 0.861
+      },
+      {
+        "line_no": 15,
+        "text": "2.  CartoonRabbitPrintedRound  3,00  each  177,08  531,24  10%  584,36",
+        "y": 906.0,
+        "confidence": 0.7487
+      },
+      {
+        "line_no": 16,
+        "text": "Carpet Area Rug Children Play",
+        "y": 930.5,
+        "confidence": 0.9
+      },
+      {
+        "line_no": 17,
+        "text": "Tent Floor Mat Rug",
+        "y": 954.0,
+        "confidence": 0.8765
+      },
+      {
+        "line_no": 18,
+        "text": "3.  BeigeColorHandKnotted2'x4'  4,00  each  170,00  680,00  10%  748,00",
+        "y": 1005.0,
+        "confidence": 0.7813
+      },
+      {
+        "line_no": 19,
+        "text": "AfghanKilimRugCarpet",
+        "y": 1029.0,
+        "confidence": 0.915
+      },
+      {
+        "line_no": 20,
+        "text": "Traditional Ghazni Floral",
+        "y": 1051.0,
+        "confidence": 0.891
+      },
+      {
+        "line_no": 21,
+        "text": "4.  Chef Pattern Kitchen Floor Rugs  2,00  each  15,96  31,92  10%  35,11",
+        "y": 1102.5,
+        "confidence": 0.7595
+      },
+      {
+        "line_no": 22,
+        "text": "CarpetBlanketAreaMatsHome",
+        "y": 1128.0,
+        "confidence": 0.9117
+      },
+      {
+        "line_no": 23,
+        "text": "Supply40x60cm",
+        "y": 1151.5,
+        "confidence": 0.8567
+      },
+      {
+        "line_no": 24,
+        "text": "5.  YILONG6'x9'HandmadeSilk  2,00  each  12 000,00  24 000,00  10%  26 400,00",
+        "y": 1200.5,
+        "confidence": 0.7941
+      },
+      {
+        "line_no": 25,
+        "text": "AreaRugChinese ArtDeco",
+        "y": 1226.0,
+        "confidence": 0.9109
+      },
+      {
+        "line_no": 26,
+        "text": "ClassicIndoorCarpet",
+        "y": 1249.0,
+        "confidence": 0.8906
+      },
+      {
+        "line_no": 27,
+        "text": "6.  HomeChristmasSantaClaus  2,00  each  13,09  26,18  10%  28,80",
+        "y": 1298.5,
+        "confidence": 0.7542
+      },
+      {
+        "line_no": 28,
+        "text": "Anti-slipRoom FloorMatDecor",
+        "y": 1324.0,
+        "confidence": 0.867
+      },
+      {
+        "line_no": 29,
+        "text": "Carpet Rug Xmas Decor",
+        "y": 1348.5,
+        "confidence": 0.8974
+      },
+      {
+        "line_no": 30,
+        "text": "7.  New Design Rectangular Hand  2,00  each  29,99  59,98  10%  65,98",
+        "y": 1397.5,
+        "confidence": 0.7523
+      },
+      {
+        "line_no": 31,
+        "text": "WovenChindi Rag RugFloor",
+        "y": 1422.0,
+        "confidence": 0.8926
+      },
+      {
+        "line_no": 32,
+        "text": "Handmade Carpet Aztec Mat",
+        "y": 1445.5,
+        "confidence": 0.8483
+      },
+      {
+        "line_no": 33,
+        "text": "SUMMARY",
+        "y": 1526.0,
+        "confidence": 0.8179
+      },
+      {
+        "line_no": 34,
+        "text": "VAT [%]  Net worth  VAT  Gross worth",
+        "y": 1596.5,
+        "confidence": 0.7986
+      },
+      {
+        "line_no": 35,
+        "text": "10%  28 929,32  2 892,93  31 822,25",
+        "y": 1646.5,
+        "confidence": 0.8166
+      },
+      {
+        "line_no": 36,
+        "text": "Total  $ 28 929,32  $ 2 892,93  $ 31 822,25",
+        "y": 1697.5,
+        "confidence": 0.8378
+      }
+    ]
+  },
+  {
+    "file": "image.jpg",
+    "page_size": [
+      1414,
+      2000
+    ],
+    "fields": [
+      {
+        "section": "document",
+        "label": "Invoice no",
+        "value": "39280409.00",
+        "conf": 0.8372566955430167
+      },
+      {
+        "section": "document",
+        "label": "Date of issue",
+        "value": "2014-06-07",
+        "conf": 0.8517575657728946
+      },
+      {
+        "section": "document",
+        "label": "Seller",
+        "value": "Client:",
+        "conf": 0.8583331219851971
+      },
+      {
+        "section": "document",
+        "label": "Davis PLC",
+        "value": "Bailey-Harris",
+        "conf": 0.8456255074058261
+      },
+      {
+        "section": "document",
+        "label": "72057Castillo Via",
+        "value": "106 Michael Street",
+        "conf": 0.863876792683936
+      },
+      {
+        "section": "document",
+        "label": "Deniseshire, KY 95233",
+        "value": "NorthWilliam,DC96680",
+        "conf": 0.8727863927037169
+      },
+      {
+        "section": "document",
+        "label": "Tax ld",
+        "value": "Tax Id: 965-83-8071",
+        "conf": 0.8371578730642796
+      },
+      {
+        "section": "document",
+        "label": "IBAN",
+        "value": "GB39WJUU70698169375316",
+        "conf": 0.9140679027353015
+      }
+    ],
+    "blocks": [],
+    "tables": [
+      {
+        "section": "ITEMS",
+        "headers": [
+          "No.",
+          "Description",
+          "Qty",
+          "Net price",
+          "Net worth",
+          "VAT [%]",
+          "Gross worth"
+        ],
+        "rows": [
+          [
+            "1.",
+            "Chindi Rugs Carpet New Design BohemianGardenYoga Mat Indian Kilim Counterpane",
+            "2,00 each",
+            "29,99",
+            "59,98",
+            "10%",
+            "65,98"
+          ],
+          [
+            "2.",
+            "Xmas Christmas Rug Carpet Cartoon Bedroom Kids Play Mat Soft Flannel Area Rugs @",
+            "3,00 each",
+            "37,31",
+            "111,93",
+            "10%",
+            "123,12"
+          ],
+          [
+            "3.",
+            "Bohemian Rag Rug- Woven Chindi Dari Living Room Rug/ Hand-WovenCarpet Rug-Mats",
+            "2,00 each",
+            "23,39",
+            "46,78",
+            "10%",
+            "51,46"
+          ],
+          [
+            "4.",
+            "RugBeniOurain,Moroccan Handmade100%WoolArea RugBerberBeniOuarainCarpet",
+            "3,00 each",
+            "450,00",
+            "1350,00",
+            "10%",
+            "1 485,00"
+          ],
+          [
+            "5.",
+            "40x120CMChristmasDoorMat Kitchen Floor Area Rug Bedroom Living Room Carpet",
+            "2,00 each",
+            "18,99",
+            "37,98",
+            "10%",
+            "41,78"
+          ]
+        ],
+        "conf": 0.8383
+      },
+      {
+        "section": "SUMMARY",
+        "headers": [
+          "VAT [%]",
+          "Net worth",
+          "VAT",
+          "Gross worth"
+        ],
+        "rows": [
+          [
+            "10%",
+            "1 606,67",
+            "160,67",
+            "1 767,34"
+          ],
+          [
+            "Total",
+            "$ 1 606,67",
+            "$ 160,67",
+            "$ 1 767,34"
+          ]
+        ],
+        "conf": 0.8085
+      }
+    ],
+    "lines": [
+      {
+        "line_no": 1,
+        "text": "Invoice no: 39280409",
+        "y": 77.0,
+        "confidence": 0.8373
+      },
+      {
+        "line_no": 2,
+        "text": "Date of issue:  07/06/2014",
+        "y": 134.5,
+        "confidence": 0.8518
+      },
+      {
+        "line_no": 3,
+        "text": "Seller:  Client:",
+        "y": 392.5,
+        "confidence": 0.8583
+      },
+      {
+        "line_no": 4,
+        "text": "Davis PLC  Bailey-Harris",
+        "y": 446.0,
+        "confidence": 0.8456
+      },
+      {
+        "line_no": 5,
+        "text": "72057Castillo Via  106 Michael Street",
+        "y": 477.0,
+        "confidence": 0.8639
+      },
+      {
+        "line_no": 6,
+        "text": "Deniseshire, KY 95233  NorthWilliam,DC96680",
+        "y": 507.5,
+        "confidence": 0.8728
+      },
+      {
+        "line_no": 7,
+        "text": "Tax ld: 938-79-9168  Tax Id: 965-83-8071",
+        "y": 568.0,
+        "confidence": 0.8372
+      },
+      {
+        "line_no": 8,
+        "text": "IBAN:GB39WJUU70698169375316",
+        "y": 598.5,
+        "confidence": 0.9141
+      },
+      {
+        "line_no": 9,
+        "text": "ITEMS",
+        "y": 663.5,
+        "confidence": 0.7001
+      },
+      {
+        "line_no": 10,
+        "text": "No.  Description  Qty  Net price  Net worth  VAT [%]  Gross",
+        "y": 735.0,
+        "confidence": 0.8327
+      },
+      {
+        "line_no": 11,
+        "text": "worth",
+        "y": 758.0,
+        "confidence": 0.824
+      },
+      {
+        "line_no": 12,
+        "text": "1.  Chindi Rugs Carpet New Design  2,00  each  29,99  59,98  10%  65,98",
+        "y": 808.5,
+        "confidence": 0.7219
+      },
+      {
+        "line_no": 13,
+        "text": "BohemianGardenYoga Mat",
+        "y": 833.0,
+        "confidence": 0.9002
+      },
+      {
+        "line_no": 14,
+        "text": "Indian Kilim Counterpane",
+        "y": 856.0,
+        "confidence": 0.8885
+      },
+      {
+        "line_no": 15,
+        "text": "2.  Xmas Christmas Rug Carpet  3,00  each  37,31  111,93  10%  123,12",
+        "y": 906.0,
+        "confidence": 0.7407
+      },
+      {
+        "line_no": 16,
+        "text": "Cartoon Bedroom Kids Play Mat",
+        "y": 931.0,
+        "confidence": 0.9064
+      },
+      {
+        "line_no": 17,
+        "text": "Soft Flannel Area Rugs @",
+        "y": 954.5,
+        "confidence": 0.8901
+      },
+      {
+        "line_no": 18,
+        "text": "3.  Bohemian Rag Rug- Woven  2,00  each  23,39  46,78  10%  51,46",
+        "y": 1005.0,
+        "confidence": 0.7783
+      },
+      {
+        "line_no": 19,
+        "text": "Chindi Dari Living Room Rug/",
+        "y": 1029.0,
+        "confidence": 0.8729
+      },
+      {
+        "line_no": 20,
+        "text": "Hand-WovenCarpet Rug-Mats",
+        "y": 1053.5,
+        "confidence": 0.8858
+      },
+      {
+        "line_no": 21,
+        "text": "4.  RugBeniOurain,Moroccan  3,00  each  450,00  1350,00  10%  1 485,00",
+        "y": 1103.0,
+        "confidence": 0.7712
+      },
+      {
+        "line_no": 22,
+        "text": "Handmade100%WoolArea",
+        "y": 1127.5,
+        "confidence": 0.8291
+      },
+      {
+        "line_no": 23,
+        "text": "RugBerberBeniOuarainCarpet",
+        "y": 1150.0,
+        "confidence": 0.9347
+      },
+      {
+        "line_no": 24,
+        "text": "5.  40x120CMChristmasDoorMat  2,00  each  18,99  37,98  10%  41,78",
+        "y": 1201.5,
+        "confidence": 0.7408
+      },
+      {
+        "line_no": 25,
+        "text": "Kitchen Floor Area Rug",
+        "y": 1225.5,
+        "confidence": 0.8496
+      },
+      {
+        "line_no": 26,
+        "text": "Bedroom Living Room Carpet",
+        "y": 1249.0,
+        "confidence": 0.8841
+      },
+      {
+        "line_no": 27,
+        "text": "SUMMARY",
+        "y": 1330.0,
+        "confidence": 0.8098
+      },
+      {
+        "line_no": 28,
+        "text": "VAT [%]  Net worth  VAT  Gross worth",
+        "y": 1401.0,
+        "confidence": 0.7969
+      },
+      {
+        "line_no": 29,
+        "text": "10%  1 606,67  160,67  1 767,34",
+        "y": 1451.0,
+        "confidence": 0.8023
+      },
+      {
+        "line_no": 30,
+        "text": "Total  $ 1 606,67  $ 160,67  $ 1 767,34",
+        "y": 1501.0,
+        "confidence": 0.8262
+      }
+    ]
+  },
+  {
+    "file": "image.png",
+    "page_size": [
+      524,
+      381
+    ],
+    "fields": [
+      {
+        "section": "document",
+        "label": "Order Type",
+        "value": "Delivery",
+        "conf": 0.9201615424383254
+      },
+      {
+        "section": "document",
+        "label": "S2e",
+        "value": "5.00",
+        "conf": 0.6281355321407318
+      },
+      {
+        "section": "document",
+        "label": "Order Type",
+        "value": "Transfer Pickup",
+        "conf": 0.90742027759552
+      }
+    ],
+    "blocks": [
+      {
+        "section": "document",
+        "lines": [
+          "Total"
+        ],
+        "text": "Total"
+      }
+    ],
+    "tables": [
+      {
+        "section": "document",
+        "headers": [
+          "ORACLE",
+          "Pick List - All Accepted Items",
+          "5o:291- Wess Funs"
+        ],
+        "rows": [],
+        "conf": 0.8353
+      },
+      {
+        "section": "document",
+        "headers": [
+          "Shipping Method Item ID Description",
+          "Style Dimension Department Order ID",
+          "Received Date Quantity"
+        ],
+        "rows": [
+          [
+            "UPS Second Day Air 1004 IS,K WMETE CAP SUEEVE ORESS 1095 PEASANT TOP JERSEY DRESS",
+            "25099 25099",
+            "0999001001227 8/24/15 9999001001227 8/24/16 Total"
+          ],
+          [
+            "USPS Express Mail 3304D1 Back S Tee Shit",
+            "330000 Color:BLACK 730",
+            "0999001001221 8/23/16"
+          ]
+        ],
+        "conf": 0.7821
+      },
+      {
+        "section": "document",
+        "headers": [
+          "USPS Parcel Post 1004 BLK WMTE CAP SLEEVE ORESS",
+          "25099",
+          "0199001001212 8/22/16"
+        ],
+        "rows": [
+          [
+            "1004 BLK WHITE CAP SLEEVE DRESS",
+            "25099",
+            "0999001001212 8/22/16 Total"
+          ],
+          [
+            "USPS Picrity Mail 1004 BLK WHITE CAP SLEEVE DRESS 1005 1005 PEASANT ROLL SLEEVE TOP SWEATER JERSEY DRESS DRESS 1006 ROLL SLEEVE SWEATER DRESS",
+            "2509 25099 25099 25093",
+            "0999001001214 8/22/16 0999001001214 0999001001215 8/22/16 8/23/16 0999001001215 8/23/15 Total"
+          ]
+        ],
+        "conf": 0.7787
+      },
+      {
+        "section": "document",
+        "headers": [
+          "Shipping Methed Item ID Description",
+          "Styie Dimension Department Order ID",
+          "Received Date Quantity"
+        ],
+        "rows": [
+          [
+            "2004 COTTON JER:SEY TIEREO DRESS COTTON JERSEY TIERED DRESS 1004 BLK WHITE CAP SLEEVE DRESS 330401 Biack S Tee Shit 1004 BLK WHITE CAP SLEEVE ORESS 1005 PEASANT TOP JERSEY DRESS 1002 COTTON JERSEY TIEREO DRESS 330401 Back 5 Tee 5hit 1003 TIE WAIST SHIRT DRE55 1005 PEASANT TOP JER5EY DRE55 1004 DLK WHITE CAP SLEEVE DRESS 1004 BLK WHITE CAP SLEEVE DRESS",
+            "25005 25005 25099 339009 Color.BLACK 730 S2e:5 25099 25099 25005 330000 Coloc.BLACK 730 52e:5 2509 25099 2509 25099",
+            "1LC1001006660 8/22/16 0999001001211 8/22/16 ELZ1001086660 8/22/16 0999001001219 8/23/16 0999001001222 8/24/16 0999001001222 8/24/15 0999001001222 8/24/16 0999001001222 8/24/15 0999001001223 8/24/15 0999001001223 8/24/15 0999001001223 8/24/15 82C1001006660 8/24/16 Total 12"
+          ],
+          [
+            "UPS Next Diy Ar 1002 COTTON.JERSEY TIERED DRE55 103 TIE WAIST SHERT DRESS",
+            "25005 25099",
+            "0999001001225 8/24/15 0999901001225 8/24/15 Total"
+          ],
+          [
+            "USPS Parcel Post 1004 BLK WHITE CAP SLEEVE DRESS",
+            "25099",
+            "0999001001226 8/24/15 Page.1.at2"
+          ]
+        ],
+        "conf": 0.7611
+      }
+    ],
+    "lines": [
+      {
+        "line_no": 1,
+        "text": "ORACLE  Pick List - All Accepted Items  5o:291- Wess Funs",
+        "y": 22.0,
+        "confidence": 0.8353
+      },
+      {
+        "line_no": 2,
+        "text": "Order Type: Delivery",
+        "y": 57.0,
+        "confidence": 0.9202
+      },
+      {
+        "line_no": 3,
+        "text": "Shipping Method Item ID Description  Style Dimension Department Order ID  Received Date Quantity",
+        "y": 66.5,
+        "confidence": 0.7654
+      },
+      {
+        "line_no": 4,
+        "text": "UPS Second Day Air 1004 IS,K WMETE CAP SUEEVE ORESS  25099  0999001001227 8/24/15",
+        "y": 75.5,
+        "confidence": 0.7854
+      },
+      {
+        "line_no": 5,
+        "text": "1095 PEASANT TOP JERSEY DRESS  25099  9999001001227 8/24/16",
+        "y": 84.5,
+        "confidence": 0.7936
+      },
+      {
+        "line_no": 6,
+        "text": "Total",
+        "y": 93.0,
+        "confidence": 0.8029
+      },
+      {
+        "line_no": 7,
+        "text": "USPS Express Mail 3304D1 Back S Tee Shit  330000 Color:BLACK 730  0999001001221 8/23/16",
+        "y": 102.0,
+        "confidence": 0.7635
+      },
+      {
+        "line_no": 8,
+        "text": "S2e:5",
+        "y": 110.5,
+        "confidence": 0.6281
+      },
+      {
+        "line_no": 9,
+        "text": "Total",
+        "y": 118.5,
+        "confidence": 0.8299
+      },
+      {
+        "line_no": 10,
+        "text": "USPS Parcel Post 1004 BLK WMTE CAP SLEEVE ORESS  25099  0199001001212 8/22/16",
+        "y": 127.0,
+        "confidence": 0.8096
+      },
+      {
+        "line_no": 11,
+        "text": "1004 BLK WHITE CAP SLEEVE DRESS  25099  0999001001212 8/22/16",
+        "y": 135.5,
+        "confidence": 0.7906
+      },
+      {
+        "line_no": 12,
+        "text": "Total",
+        "y": 145.0,
+        "confidence": 0.7938
+      },
+      {
+        "line_no": 13,
+        "text": "USPS Picrity Mail 1004 BLK WHITE CAP SLEEVE DRESS  2509  0999001001214 8/22/16",
+        "y": 153.5,
+        "confidence": 0.7035
+      },
+      {
+        "line_no": 14,
+        "text": "1005 1005  PEASANT ROLL SLEEVE TOP SWEATER JERSEY DRESS DRESS  25099 25099  0999001001214 0999001001215 8/22/16 8/23/16",
+        "y": 166.0,
+        "confidence": 0.7861
+      },
+      {
+        "line_no": 15,
+        "text": "1006 ROLL SLEEVE SWEATER DRESS  25093  0999001001215 8/23/15",
+        "y": 178.0,
+        "confidence": 0.7421
+      },
+      {
+        "line_no": 16,
+        "text": "Total",
+        "y": 187.0,
+        "confidence": 0.8252
+      },
+      {
+        "line_no": 17,
+        "text": "Order Type: Transfer Pickup",
+        "y": 196.5,
+        "confidence": 0.9074
+      },
+      {
+        "line_no": 18,
+        "text": "Shipping Methed Item ID Description  Styie Dimension Department Order ID  Received Date Quantity",
+        "y": 207.0,
+        "confidence": 0.7819
+      },
+      {
+        "line_no": 19,
+        "text": "2004  COTTON JER:SEY TIEREO DRESS  25005  1LC1001006660 8/22/16",
+        "y": 216.0,
+        "confidence": 0.7895
+      },
+      {
+        "line_no": 20,
+        "text": "COTTON JERSEY TIERED DRESS  25005  0999001001211 8/22/16",
+        "y": 224.5,
+        "confidence": 0.8171
+      },
+      {
+        "line_no": 21,
+        "text": "1004  BLK WHITE CAP SLEEVE DRESS  25099  ELZ1001086660 8/22/16",
+        "y": 232.5,
+        "confidence": 0.7935
+      },
+      {
+        "line_no": 22,
+        "text": "330401 Biack S Tee Shit  339009 Color.BLACK 730  0999001001219 8/23/16",
+        "y": 240.5,
+        "confidence": 0.7591
+      },
+      {
+        "line_no": 23,
+        "text": "1004 BLK WHITE CAP SLEEVE ORESS  S2e:5  25099  0999001001222 8/24/16",
+        "y": 253.5,
+        "confidence": 0.739
+      },
+      {
+        "line_no": 24,
+        "text": "1005  PEASANT TOP JERSEY DRESS  25099  0999001001222 8/24/15",
+        "y": 264.5,
+        "confidence": 0.84
+      },
+      {
+        "line_no": 25,
+        "text": "1002  COTTON JERSEY TIEREO DRESS  25005  0999001001222 8/24/16",
+        "y": 272.5,
+        "confidence": 0.8137
+      },
+      {
+        "line_no": 26,
+        "text": "330401 Back 5 Tee 5hit  330000 Coloc.BLACK 730  0999001001222 8/24/15",
+        "y": 280.0,
+        "confidence": 0.7904
+      },
+      {
+        "line_no": 27,
+        "text": "1003 TIE WAIST SHIRT DRE55  52e:5  2509  0999001001223 8/24/15",
+        "y": 293.5,
+        "confidence": 0.6766
+      },
+      {
+        "line_no": 28,
+        "text": "1005 PEASANT TOP JER5EY DRE55  25099  0999001001223 8/24/15",
+        "y": 305.5,
+        "confidence": 0.7928
+      },
+      {
+        "line_no": 29,
+        "text": "1004  DLK WHITE CAP SLEEVE DRESS  2509  0999001001223 8/24/15",
+        "y": 313.0,
+        "confidence": 0.8332
+      },
+      {
+        "line_no": 30,
+        "text": "1004 BLK WHITE CAP SLEEVE DRESS  25099  82C1001006660 8/24/16",
+        "y": 321.0,
+        "confidence": 0.7781
+      },
+      {
+        "line_no": 31,
+        "text": "Total  12",
+        "y": 329.0,
+        "confidence": 0.6386
+      },
+      {
+        "line_no": 32,
+        "text": "UPS Next Diy Ar 1002 COTTON.JERSEY TIERED DRE55  25005  0999001001225 8/24/15",
+        "y": 338.5,
+        "confidence": 0.756
+      },
+      {
+        "line_no": 33,
+        "text": "103 TIE WAIST SHERT DRESS  25099  0999901001225 8/24/15",
+        "y": 347.0,
+        "confidence": 0.6415
+      },
+      {
+        "line_no": 34,
+        "text": "Total",
+        "y": 356.0,
+        "confidence": 0.8145
+      },
+      {
+        "line_no": 35,
+        "text": "USPS Parcel Post 1004 BLK WHITE CAP SLEEVE DRESS  25099  0999001001226 8/24/15",
+        "y": 365.0,
+        "confidence": 0.8042
+      },
+      {
+        "line_no": 36,
+        "text": "Page.1.at2",
+        "y": 373.5,
+        "confidence": 0.6016
+      }
+    ]
+  }
+]
